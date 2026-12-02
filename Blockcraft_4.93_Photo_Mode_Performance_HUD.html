@@ -1827,7 +1827,7 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
 body.bc493-photo #hud,body.bc493-photo #hb,body.bc493-photo #info,body.bc493-photo #rec,body.bc493-photo #bc493-tools,body.bc493-photo #bc493-perf{opacity:0!important;transition:opacity .15s}
 body.bc493-photo{cursor:none}
 </style>
-<div id="bc493-tools"><button id="bc493-photo" type="button">📷 Photo mode (P)</button><button id="bc493-shot" type="button">Save screenshot</button><button id="bc493-perf-toggle" type="button">Performance (F3)</button></div>
+<div id="bc493-tools"><button id="bc493-photo" type="button">📷 Photo mode (P)</button><button id="bc493-shot" type="button">Save screenshot (S)</button><button id="bc493-perf-toggle" type="button">Performance (F3)</button></div>
 <div id="bc493-perf" aria-live="polite"></div>
 <script id="bc493-game-additions">
 (function(){
@@ -1844,7 +1844,7 @@ function togglePerf(){showPerf=!showPerf;perf.style.display=showPerf?'block':'no
 document.getElementById('bc493-photo').addEventListener('click',togglePhoto);
 document.getElementById('bc493-shot').addEventListener('click',screenshot);
 document.getElementById('bc493-perf-toggle').addEventListener('click',togglePerf);
-document.addEventListener('keydown',function(e){if(e.code==='KeyP'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();togglePhoto();}if(e.code==='F3'){e.preventDefault();togglePerf();}});
+document.addEventListener('keydown',function(e){if(e.code==='KeyP'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();togglePhoto();}if(e.code==='F3'){e.preventDefault();togglePerf();}if(e.code==='KeyS'&&photo){e.preventDefault();screenshot();}});
 function sample(t){frames++;if(t-last>=1000){fps=Math.round(frames*1000/(t-last));low=Math.min(low,fps);high=Math.max(high,fps);frames=0;last=t;if(showPerf){var c=document.querySelector('canvas');perf.textContent='FPS: '+fps+'\\nBest: '+high+'  Lowest: '+low+'\\nCanvas: '+(c?c.width+' × '+c.height:'loading');}}requestAnimationFrame(sample);}
 requestAnimationFrame(sample);
 })();
