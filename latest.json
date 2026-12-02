@@ -1,8 +1,8 @@
 {
-  "version": "4.93",
-  "filename": "Blockcraft_4.93_Photo_Mode_Performance_HUD.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_4.93_Photo_Mode_Performance_HUD.html",
-  "sha256": "d7eef3f9b8b4304e8596a342f41c77070d974a81d82b73e02f8d090e3e271f19",
-  "size_bytes": 2138093,
-  "release_notes": "Adds Photo Mode (P) to hide the HUD, screenshot saving (button or S while in Photo Mode), and an F3 performance monitor with live FPS, best/lowest FPS, and canvas resolution. Existing gameplay and world saves are preserved."
+  "version": "4.94",
+  "filename": "Blockcraft_4.94_Updater_Cache_Fix.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_4.94_Updater_Cache_Fix.html",
+  "sha256": "c67a63add9aef02e0d8a75927254b7f65ee770e4f939632f503b7fc5661da753",
+  "size_bytes": 2138080,
+  "release_notes": "Fixes update discovery by checking the GitHub Contents API first, bypassing stale raw-manifest caches, and falling back to the raw manifest with a unique cache-busting query. Keeps Photo Mode, screenshot saving, and the F3 performance monitor."
 }
