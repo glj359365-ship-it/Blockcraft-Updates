@@ -1,8 +1,8 @@
 {
-  "version": "4.90",
-  "filename": "Blockcraft_4.90_Villager_Combat_Smarter_Animal_AI.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_4.90_Villager_Combat_Smarter_Animal_AI.html",
-  "sha256": "3df0f58139d451ab961043e4f48cfce29efb1d642e13c374829822a9066adaba",
-  "size_bytes": 2126845,
-  "release_notes": "Villagers can now be attacked with melee weapons and arrows. Villagers flee and alert nearby villagers after being hit. Pigs, sheep and cows have improved predator awareness, herd alarms, spacing, regrouping and grazing behavior."
+  "version": "4.91",
+  "filename": "Blockcraft_4.91_GitHub_Update_Button_Fix.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_4.91_GitHub_Update_Button_Fix.html",
+  "sha256": "77e7e85476b908acfd5b236db623cdf47b9b9dcbe5384cb663534665507b1adf",
+  "size_bytes": 2133379,
+  "release_notes": "Fixes the missing update button. The title screen and world menu always show Check for Updates. The game checks GitHub at startup, when returning to the tab, and every 15 minutes, with manual retry after connection errors. Updates download a complete verified HTML replacement containing all code additions and removals."
 }
