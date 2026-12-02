@@ -1,8 +1,8 @@
 {
-  "version": "4.92",
-  "filename": "Blockcraft_4.92_Reliable_GitHub_Updater.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_4.92_Reliable_GitHub_Updater.html",
-  "sha256": "d023fd44624f91659b668a894d8b65bf0b73a86d399d353f71551a8f68d6a9ec",
-  "size_bytes": 2135145,
-  "release_notes": "Fixes the missing update button with a persistent visible title-screen control and submenu control. A MutationObserver repairs controls if menus are rebuilt. Checks GitHub at startup, on tab return, when connectivity returns, and every 15 minutes. Downloads and verifies the complete replacement HTML; code added to the latest release is included and removed code is absent from the replacement."
+  "version": "4.93",
+  "filename": "Blockcraft_4.93_Photo_Mode_Performance_HUD.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_4.93_Photo_Mode_Performance_HUD.html",
+  "sha256": "1117b5badbdb337e0254babb9588d648a24fd78b40943c2e819ea980168554d8",
+  "size_bytes": 2138029,
+  "release_notes": "Adds Photo Mode (P) to hide the HUD for clean screenshots, Save Screenshot to download the game canvas as PNG, and an F3 performance monitor showing live FPS, best/lowest FPS, and canvas resolution. Existing gameplay and world saves are preserved."
 }
