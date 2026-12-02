@@ -2,7 +2,7 @@
   "version": "4.93",
   "filename": "Blockcraft_4.93_Photo_Mode_Performance_HUD.html",
   "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_4.93_Photo_Mode_Performance_HUD.html",
-  "sha256": "1117b5badbdb337e0254babb9588d648a24fd78b40943c2e819ea980168554d8",
-  "size_bytes": 2138029,
-  "release_notes": "Adds Photo Mode (P) to hide the HUD for clean screenshots, Save Screenshot to download the game canvas as PNG, and an F3 performance monitor showing live FPS, best/lowest FPS, and canvas resolution. Existing gameplay and world saves are preserved."
+  "sha256": "d7eef3f9b8b4304e8596a342f41c77070d974a81d82b73e02f8d090e3e271f19",
+  "size_bytes": 2138093,
+  "release_notes": "Adds Photo Mode (P) to hide the HUD, screenshot saving (button or S while in Photo Mode), and an F3 performance monitor with live FPS, best/lowest FPS, and canvas resolution. Existing gameplay and world saves are preserved."
 }
