@@ -1055,7 +1055,7 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
     createHomeUpdateControls();
     updateHomeUpdatePanel('uptodate');
     checkForUpdate(false);
-    window.setInterval(function () { checkForUpdate(false); }, CHECK_EVERY_MS);
+    window.setInterval(function () { checkForUpdate(true); }, CHECK_EVERY_MS);
     window.addEventListener('online', function () { checkForUpdate(true); }, { passive: true });
     window.addEventListener('focus', function () { if (!document.hidden) checkForUpdate(true); }, { passive: true });
   }
