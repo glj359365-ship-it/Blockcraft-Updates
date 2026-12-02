@@ -1,8 +1,8 @@
 {
-  "version": "4.91",
-  "filename": "Blockcraft_4.91_GitHub_Update_Button_Fix.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_4.91_GitHub_Update_Button_Fix.html",
-  "sha256": "8771d0eb0e582e51af82c5cb3c95a61da9d0f773f4c50eaa4483ec4e7ccf395e",
-  "size_bytes": 2133378,
-  "release_notes": "Fixes the missing update button. The title screen and world menu always show Check for Updates. The game checks GitHub at startup, on tab focus and online return, and every 15 minutes. Failed checks can be retried manually. Updates download a complete checksum-verified replacement HTML containing all code additions and removals."
+  "version": "4.92",
+  "filename": "Blockcraft_4.92_Reliable_GitHub_Updater.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_4.92_Reliable_GitHub_Updater.html",
+  "sha256": "f82c2583a895c2ecbbd5247e955a70a57aeec519969d43e2d88f4d37132ca8b6",
+  "size_bytes": 2135147,
+  "release_notes": "Fixes the missing update button with a persistent visible title-screen control and submenu control. A MutationObserver repairs controls if menus are rebuilt. Checks GitHub at startup, on tab return, when connectivity returns, and every 15 minutes. Downloads the complete HTML replacement and verifies its SHA-256; added code is included and removed code is absent from the replacement."
 }
