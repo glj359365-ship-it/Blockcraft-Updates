@@ -1029,11 +1029,24 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
     showChecking();
     updateHomeUpdatePanel('checking');
     try {
-      var manifestResponse = await fetch(MANIFEST_URL + '?_=' + Date.now(), {
-        method: 'GET', cache: 'no-store', mode: 'cors', credentials: 'omit'
-      });
-      if (!manifestResponse.ok) throw new Error('GitHub manifest request failed (' + manifestResponse.status + ')');
-      var meta = await manifestResponse.json();
+      var meta = null;
+      var apiUrl = 'https://api.github.com/repos/glj359365-ship-it/Blockcraft-Updates/contents/latest.json?ref=main&_=' + Date.now();
+      try {
+        var apiResponse = await fetch(apiUrl, { method: 'GET', cache: 'no-store', mode: 'cors', credentials: 'omit', headers: { 'Accept': 'application/vnd.github+json', 'Cache-Control': 'no-cache' } });
+        if (apiResponse.ok) {
+          var apiData = await apiResponse.json();
+          if (apiData && apiData.content) {
+            var decoded = atob(String(apiData.content).replace(/\\s/g, ''));
+            var bytes = Uint8Array.from(decoded, function(ch){ return ch.charCodeAt(0); });
+            meta = JSON.parse(new TextDecoder('utf-8').decode(bytes));
+          }
+        }
+      } catch (_) {}
+      if (!meta) {
+        var manifestResponse = await fetch(MANIFEST_URL + '?_=' + Date.now() + '-' + Math.random().toString(36).slice(2), { method: 'GET', cache: 'no-store', mode: 'cors', credentials: 'omit', headers: { 'Cache-Control': 'no-cache' } });
+        if (!manifestResponse.ok) throw new Error('GitHub manifest request failed (' + manifestResponse.status + ')');
+        meta = await manifestResponse.json();
+      }
       if (!meta || !meta.version) throw new Error('GitHub returned an invalid update manifest');
       if (!isNewer(meta.version, CURRENT_VERSION)) {
         checkedThisPage = true;
