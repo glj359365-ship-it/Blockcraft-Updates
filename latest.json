@@ -2,7 +2,7 @@
   "version": "4.92",
   "filename": "Blockcraft_4.92_Reliable_GitHub_Updater.html",
   "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_4.92_Reliable_GitHub_Updater.html",
-  "sha256": "f82c2583a895c2ecbbd5247e955a70a57aeec519969d43e2d88f4d37132ca8b6",
-  "size_bytes": 2135147,
-  "release_notes": "Fixes the missing update button with a persistent visible title-screen control and submenu control. A MutationObserver repairs controls if menus are rebuilt. Checks GitHub at startup, on tab return, when connectivity returns, and every 15 minutes. Downloads the complete HTML replacement and verifies its SHA-256; added code is included and removed code is absent from the replacement."
+  "sha256": "d023fd44624f91659b668a894d8b65bf0b73a86d399d353f71551a8f68d6a9ec",
+  "size_bytes": 2135145,
+  "release_notes": "Fixes the missing update button with a persistent visible title-screen control and submenu control. A MutationObserver repairs controls if menus are rebuilt. Checks GitHub at startup, on tab return, when connectivity returns, and every 15 minutes. Downloads and verifies the complete replacement HTML; code added to the latest release is included and removed code is absent from the replacement."
 }
