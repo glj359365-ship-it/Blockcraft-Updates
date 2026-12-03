@@ -1,8 +1,8 @@
 {
-  "version": "5.22",
-  "filename": "Blockcraft_5.22_Animal_Downhill_Path_Fix.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.22_Animal_Downhill_Path_Fix.html",
-  "sha256": "b2a0b82ce1ddf085aa0f75cb97421e300f05d592083dbd1baba6b2da294997a9",
-  "size_bytes": 2178178,
-  "release_notes": "Fixes cows, pigs and sheep getting caught on block edges while moving downhill. Adds safe downhill collision recovery, edge-aware pathfinding and extended downhill waypoint steering."
+  "version": "5.23",
+  "filename": "Blockcraft_5.23_Singleplayer_Menu_Fix.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.23_Singleplayer_Menu_Fix.html",
+  "sha256": "00e91aac9618a28524c20bd2e1f21c0d3d90e9ed1e294c055b6e0436feb8b337",
+  "size_bytes": 2178362,
+  "release_notes": "Fixes the Singleplayer menu opening a world behind the saved-world selector. Singleplayer now opens the world list first; Create New World and Play remain separate steps."
 }
