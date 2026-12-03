@@ -627,7 +627,8 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
     var percent = overlay.querySelector('#bcUpdatePercent');
     var track = overlay.querySelector('#bcUpdateTrack');
     var startButton = overlay.querySelector('#bcUpdateStart');
-    var downloadButton = overlay.querySelector('#bcUpdateDownload');\n    var inPlaceButton = overlay.querySelector('#bcUpdateInPlace');\n    inPlaceButton.addEventListener('click', applyPreparedUpdateInPlace);
+    var downloadButton = overlay.querySelector('#bcUpdateDownload');
+    var inPlaceButton = overlay.querySelector('#bcUpdateInPlace');\n    inPlaceButton.addEventListener('click', applyPreparedUpdateInPlace);
     var closeButton = overlay.querySelector('#bcUpdateClose');
     startButton.addEventListener('click', function () {
       if (pendingMeta) runUpdate(pendingMeta);
@@ -700,6 +701,7 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
     visual.track.removeAttribute('aria-valuenow');
     visual.startButton.hidden = true;
     visual.downloadButton.hidden = true;
+    visual.inPlaceButton.hidden = true;
     visual.closeButton.hidden = true;
     visual.overlay.style.display = 'flex';
     visual.overlay.setAttribute('aria-hidden', 'false');
@@ -736,6 +738,8 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
     visual.startButton.hidden = true;
     visual.downloadButton.hidden = false;
     visual.downloadButton.textContent = 'Download Updated Game';
+    visual.inPlaceButton.hidden = false;
+    visual.inPlaceButton.textContent = 'Update This File';
     visual.closeButton.hidden = false;
     visual.overlay.style.display = 'flex';
     visual.overlay.setAttribute('aria-hidden', 'false');
@@ -761,7 +765,8 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
     visual.startButton.hidden = !meta;
     visual.startButton.disabled = false;
     visual.startButton.textContent = 'Try Again';
-    visual.downloadButton.hidden = true;\n    visual.inPlaceButton.hidden = true;
+    visual.downloadButton.hidden = true;
+    visual.inPlaceButton.hidden = true;
     visual.closeButton.hidden = false;
     visual.overlay.style.display = 'flex';
     visual.overlay.setAttribute('aria-hidden', 'false');
@@ -903,7 +908,7 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
         visual.step.textContent='Choose your existing Blockcraft .html file. After selecting it, click Update This File again to confirm writing.';
         var chosen=await window.showOpenFilePicker({multiple:false,excludeAcceptAllOption:false,types:[{description:'Blockcraft HTML game',accept:{'text/html':['.html','.htm']}}]});
         if (!chosen || !chosen[0]) return;
-        if (!/\\.html?$/i.test(chosen[0].name||'')) throw new Error('Please select your existing Blockcraft .html file.');
+        if (!/\.html?$/i.test(chosen[0].name||'')) throw new Error('Please select your existing Blockcraft .html file.');
         await storeUpdateFileHandle(chosen[0]);
         visual.step.textContent='Selected '+chosen[0].name+'. Click Update This File again to grant write access and replace it.';
         visual.inPlaceButton.textContent='Confirm & Write Update';
@@ -1104,7 +1109,7 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
         if (apiResponse.ok) {
           var apiData = await apiResponse.json();
           if (apiData && apiData.content) {
-            var decoded = atob(String(apiData.content).replace(/\\s/g,''));
+            var decoded = atob(String(apiData.content).replace(/\s/g,''));
             var raw = Uint8Array.from(decoded,function(ch){return ch.charCodeAt(0);});
             meta = JSON.parse(new TextDecoder('utf-8').decode(raw));
           }
