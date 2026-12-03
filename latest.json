@@ -1,8 +1,8 @@
 {
-  "version": "4.94",
-  "filename": "Blockcraft_4.94_Updater_Cache_Fix.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_4.94_Updater_Cache_Fix.html",
-  "sha256": "c67a63add9aef02e0d8a75927254b7f65ee770e4f939632f503b7fc5661da753",
-  "size_bytes": 2138080,
-  "release_notes": "Fixes update discovery by checking the GitHub Contents API first, bypassing stale raw-manifest caches, and falling back to the raw manifest with a unique cache-busting query. Keeps Photo Mode, screenshot saving, and the F3 performance monitor."
+  "version": "4.95",
+  "filename": "Blockcraft_4.95_InPlace_File_Updater.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_4.95_InPlace_File_Updater.html",
+  "sha256": "9970df78b67f0d53a21402a2a2f4dff2bd4469e260cc292f9e9aea9bf9040062",
+  "size_bytes": 2144364,
+  "release_notes": "Adds a File System Access API option to write verified updates directly into a player-selected Blockcraft HTML file. Remembers the selected file handle in IndexedDB for future updates (browser permission may need to be renewed). Adds GitHub Contents API-first manifest checks with cache-busted raw-manifest fallback; keeps the verified download option, Photo Mode, screenshots, and F3 performance monitor."
 }
