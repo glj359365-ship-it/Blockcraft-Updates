@@ -2,7 +2,7 @@
   "version": "5.00",
   "filename": "Blockcraft_5.00_Improved_Wolf_Model.html",
   "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.00_Improved_Wolf_Model.html",
-  "sha256": "3d2ff4c066dcfc4135bd427bc5e48f79928d74f8a548cf1ae4caa0b692af7cb6",
-  "size_bytes": 2159175,
+  "sha256": "ec72ffcd82c647945df9f0598e2431a9e0853a0e439546012ac57719168d5cbf",
+  "size_bytes": 2159172,
   "release_notes": "Improved Minecraft-style wolf model with better body proportions, detailed muzzle and face, ears, paws, animated legs, raised tail, improved shading, and a fitted tamed-wolf collar. Preserves wolf AI and taming."
 }
