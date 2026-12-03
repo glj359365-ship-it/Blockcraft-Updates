@@ -1,8 +1,8 @@
 {
-  "version": "4.97",
-  "filename": "Blockcraft_4.97_Minecraft_Gunpowder_Texture.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_4.97_Minecraft_Gunpowder_Texture.html",
-  "sha256": "60a368d6e895ca0b1a08e40baff4adba3fe3244f0e45e995a528c527c1687547",
-  "size_bytes": 2143763,
-  "release_notes": "Corrected the gunpowder inventory icon to use a Minecraft-style gunpowder texture. Includes the existing game and updater features."
+  "version": "4.98",
+  "filename": "Blockcraft_4.98_Vanilla_Inventory_Textures.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_4.98_Vanilla_Inventory_Textures.html",
+  "sha256": "222aa033ce63806585dd9447614b814d19d9392630004b4ec4d13f3754e315b5",
+  "size_bytes": 2143753,
+  "release_notes": "Replaced missing and mismatched inventory icons with vanilla Minecraft Java 1.21.8 item textures. Fixed gunpowder's atlas collision, restored the stone axe icon, corrected potion texture paths, and added vanilla flint-and-steel and ender-pearl sprites."
 }
