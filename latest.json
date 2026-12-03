@@ -1,8 +1,8 @@
 {
-  "version": "4.95",
-  "filename": "Blockcraft_4.95_InPlace_File_Updater.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_4.95_InPlace_File_Updater.html",
-  "sha256": "9970df78b67f0d53a21402a2a2f4dff2bd4469e260cc292f9e9aea9bf9040062",
-  "size_bytes": 2144364,
-  "release_notes": "Adds a File System Access API update option that lets desktop Chrome/Edge users choose their existing Blockcraft HTML file and write verified updates directly into it. Remembers the selected file handle in IndexedDB for future updates. Keeps the verified download fallback and adds GitHub API-first manifest checks to avoid stale-cache update detection. Includes Photo Mode, screenshot saving, F3 performance HUD, and the existing game."
+  "version": "4.96",
+  "filename": "Blockcraft_4.96_Advanced_Cow_AI.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_4.96_Advanced_Cow_AI.html",
+  "sha256": "0ab043fdbb0ee46bb6b37f7bc9988dc6b290c8065ea4e7beb13ac91d2840f243",
+  "size_bytes": 2142713,
+  "release_notes": "Improved cow AI with more natural pasture wandering, grass-seeking and grazing, better herd/family cohesion, and stronger coordinated fleeing from nearby threats. Includes the existing game and updater features."
 }
