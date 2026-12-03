@@ -1,8 +1,8 @@
 {
-  "version": "5.18",
-  "filename": "Blockcraft_5.18_Clean_Mod_Runtime.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.18_Clean_Mod_Runtime.html",
-  "sha256": "70de46760c8ff4c46c17a2db1d63948af9f2f31e7b8ab53fb1450eec9c2efc77",
-  "size_bytes": 2167664,
-  "release_notes": "Fixes the in-game updater version marker and manifest integrity values; removes the Bedrock add-on compatibility layer while keeping the standalone HTML mod runtime and existing game systems."
+  "version": "5.19",
+  "filename": "Blockcraft_5.19_Improved_Weather_Clouds.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.19_Improved_Weather_Clouds.html",
+  "sha256": "a29fa72e368dd523b06ab389cdaf1ebe38816176baffc94b512dab5bb69e4d79",
+  "size_bytes": 2171058,
+  "release_notes": "Improves rain with denser, longer wind-slanted streaks; adds drifting blocky clouds to the actual world using one instanced draw call; darkens clouds during rain; repairs stale game-extension payload integrity metadata; restores Taiga snow."
 }
