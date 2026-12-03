@@ -628,7 +628,8 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
     var track = overlay.querySelector('#bcUpdateTrack');
     var startButton = overlay.querySelector('#bcUpdateStart');
     var downloadButton = overlay.querySelector('#bcUpdateDownload');
-    var inPlaceButton = overlay.querySelector('#bcUpdateInPlace');\n    inPlaceButton.addEventListener('click', applyPreparedUpdateInPlace);
+    var inPlaceButton = overlay.querySelector('#bcUpdateInPlace');
+    inPlaceButton.addEventListener('click', applyPreparedUpdateInPlace);
     var closeButton = overlay.querySelector('#bcUpdateClose');
     startButton.addEventListener('click', function () {
       if (pendingMeta) runUpdate(pendingMeta);
