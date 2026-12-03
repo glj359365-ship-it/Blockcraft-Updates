@@ -2,7 +2,7 @@
   "version": "5.19",
   "filename": "Blockcraft_5.19_Improved_Weather_Clouds.html",
   "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.19_Improved_Weather_Clouds.html",
-  "sha256": "a29fa72e368dd523b06ab389cdaf1ebe38816176baffc94b512dab5bb69e4d79",
-  "size_bytes": 2171058,
-  "release_notes": "Improves rain with denser, longer wind-slanted streaks; adds drifting blocky clouds to the actual world using one instanced draw call; darkens clouds during rain; repairs stale game-extension payload integrity metadata; restores Taiga snow."
+  "sha256": "fa79125e149cb69e7bf9ec9d8b0c795dcfbe7eaf7e0add5feb37dcc07a986a80",
+  "size_bytes": 2170362,
+  "release_notes": "Improves rain with denser, longer wind-slanted streaks; adds lightweight drifting blocky clouds to the world; darkens clouds during rain; fixes embedded game-extension integrity metadata."
 }
