@@ -1,8 +1,8 @@
 {
-  "version": "5.23",
-  "filename": "Blockcraft_5.23_Singleplayer_Menu_Fix.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.23_Singleplayer_Menu_Fix.html",
-  "sha256": "00e91aac9618a28524c20bd2e1f21c0d3d90e9ed1e294c055b6e0436feb8b337",
-  "size_bytes": 2178362,
-  "release_notes": "Fixes the Singleplayer menu opening a world behind the saved-world selector. Singleplayer now opens the world list first; Create New World and Play remain separate steps."
+  "version": "5.24",
+  "filename": "Blockcraft_5.24_Realistic_TNT_Explosions.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.24_Realistic_TNT_Explosions.html",
+  "sha256": "5e73efb016cc2b3694e34bfaa5260573355d2d3dd7664700c06fea9f6bfaa356",
+  "size_bytes": 2183714,
+  "release_notes": "Improves TNT with expanding pressure and ground-dust rings, a brighter pulsing blast, fire fragments, embers, layered rising smoke, thicker dust, richer delayed blast rumble and visible nearby explosions underground. Keeps particle counts capped and adapts effects to Low-end mode."
 }
