@@ -1,8 +1,8 @@
 {
-  "version": "5.21",
-  "filename": "Blockcraft_5.21_World_Menu_Save_Fix.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.21_World_Menu_Save_Fix.html",
-  "sha256": "1339abce6544abb7f2dee34c67dbfa4bb300bf6e2394927d175f1acc6289167b",
-  "size_bytes": 2175918,
-  "release_notes": "Fixes the world menus: the Singleplayer world selector opens Save Management / Import through a shared save API; the pause menu has a Save / Manage Worlds button; Escape closes the save overlay without unpausing; IndexedDB failures can retry; world-load failures return to the selector."
+  "version": "5.22",
+  "filename": "Blockcraft_5.22_Animal_Downhill_Path_Fix.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.22_Animal_Downhill_Path_Fix.html",
+  "sha256": "b2a0b82ce1ddf085aa0f75cb97421e300f05d592083dbd1baba6b2da294997a9",
+  "size_bytes": 2178178,
+  "release_notes": "Fixes cows, pigs and sheep getting caught on block edges while moving downhill. Adds safe downhill collision recovery, edge-aware pathfinding and extended downhill waypoint steering."
 }
