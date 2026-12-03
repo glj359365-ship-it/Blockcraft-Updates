@@ -2,7 +2,7 @@
   "version": "5.18",
   "filename": "Blockcraft_5.18_Clean_Mod_Runtime.html",
   "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.18_Clean_Mod_Runtime.html",
-  "sha256": "2f00bd678aa81d41f282148e82309b1f8b043752df43cf0e6c78b9d6a703ded8",
-  "size_bytes": 2167666,
-  "release_notes": "Removes the Bedrock add-on compatibility layer and keeps the standalone HTML mod runtime and existing game systems."
+  "sha256": "70de46760c8ff4c46c17a2db1d63948af9f2f31e7b8ab53fb1450eec9c2efc77",
+  "size_bytes": 2167664,
+  "release_notes": "Fixes the in-game updater version marker and manifest integrity values; removes the Bedrock add-on compatibility layer while keeping the standalone HTML mod runtime and existing game systems."
 }
