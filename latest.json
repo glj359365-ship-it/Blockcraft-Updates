@@ -4,5 +4,5 @@
   "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_4.95_InPlace_File_Updater.html",
   "sha256": "9970df78b67f0d53a21402a2a2f4dff2bd4469e260cc292f9e9aea9bf9040062",
   "size_bytes": 2144364,
-  "release_notes": "Adds a File System Access API option to write verified updates directly into a player-selected Blockcraft HTML file. Remembers the selected file handle in IndexedDB for future updates (browser permission may need to be renewed). Adds GitHub Contents API-first manifest checks with cache-busted raw-manifest fallback; keeps the verified download option, Photo Mode, screenshots, and F3 performance monitor."
+  "release_notes": "Adds a File System Access API update option that lets desktop Chrome/Edge users choose their existing Blockcraft HTML file and write verified updates directly into it. Remembers the selected file handle in IndexedDB for future updates. Keeps the verified download fallback and adds GitHub API-first manifest checks to avoid stale-cache update detection. Includes Photo Mode, screenshot saving, F3 performance HUD, and the existing game."
 }
