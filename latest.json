@@ -1,8 +1,8 @@
 {
-  "version": "5.19",
-  "filename": "Blockcraft_5.19_Improved_Weather_Clouds.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.19_Improved_Weather_Clouds.html",
-  "sha256": "fa79125e149cb69e7bf9ec9d8b0c795dcfbe7eaf7e0add5feb37dcc07a986a80",
-  "size_bytes": 2170362,
-  "release_notes": "Improves rain with denser, longer wind-slanted streaks; adds lightweight drifting blocky clouds to the world; darkens clouds during rain; fixes embedded game-extension integrity metadata."
+  "version": "5.20",
+  "filename": "Blockcraft_5.20_Smarter_Mob_AI_NoStuck.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.20_Smarter_Mob_AI_NoStuck.html",
+  "sha256": "7bf5a13a595db66312c7639d4057a7f17db50b0a6f1f4f42edbc945f70c7bd2a",
+  "size_bytes": 2174634,
+  "release_notes": "Improves mob navigation: wandering ground mobs can pathfind around blocked terrain; stale routes are refreshed; movement stalls trigger route resets, escape steering, safe-position recovery for embedded mobs, and controlled jumps."
 }
