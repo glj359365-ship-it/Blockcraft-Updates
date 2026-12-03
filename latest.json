@@ -1,8 +1,8 @@
 {
-  "version": "4.96",
-  "filename": "Blockcraft_4.96_Advanced_Cow_AI.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_4.96_Advanced_Cow_AI.html",
-  "sha256": "1b52274559ae84f79dc6f7f9d04a5d3c696f45b343f188b5314aeceed2ed028f",
-  "size_bytes": 2142713,
-  "release_notes": "Improved cow AI with more natural pasture wandering, grass-seeking and grazing, better herd/family cohesion, and stronger coordinated fleeing from nearby threats. Includes the existing game and updater features."
+  "version": "4.97",
+  "filename": "Blockcraft_4.97_Minecraft_Gunpowder_Texture.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_4.97_Minecraft_Gunpowder_Texture.html",
+  "sha256": "60a368d6e895ca0b1a08e40baff4adba3fe3244f0e45e995a528c527c1687547",
+  "size_bytes": 2143763,
+  "release_notes": "Corrected the gunpowder inventory icon to use a Minecraft-style gunpowder texture. Includes the existing game and updater features."
 }
