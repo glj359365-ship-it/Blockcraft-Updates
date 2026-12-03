@@ -1,8 +1,8 @@
 {
-  "version": "4.98",
-  "filename": "Blockcraft_4.98_Vanilla_Inventory_Textures.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_4.98_Vanilla_Inventory_Textures.html",
-  "sha256": "222aa033ce63806585dd9447614b814d19d9392630004b4ec4d13f3754e315b5",
-  "size_bytes": 2143753,
-  "release_notes": "Replaced missing and mismatched inventory icons with vanilla Minecraft Java 1.21.8 item textures. Fixed gunpowder's atlas collision, restored the stone axe icon, corrected potion texture paths, and added vanilla flint-and-steel and ender-pearl sprites."
+  "version": "5.00",
+  "filename": "Blockcraft_5.00_Improved_Wolf_Model.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.00_Improved_Wolf_Model.html",
+  "sha256": "3d2ff4c066dcfc4135bd427bc5e48f79928d74f8a548cf1ae4caa0b692af7cb6",
+  "size_bytes": 2159175,
+  "release_notes": "Improved Minecraft-style wolf model with better body proportions, detailed muzzle and face, ears, paws, animated legs, raised tail, improved shading, and a fitted tamed-wolf collar. Preserves wolf AI and taming."
 }
