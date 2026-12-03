@@ -1,8 +1,8 @@
 {
-  "version": "5.00",
-  "filename": "Blockcraft_5.00_Improved_Wolf_Model.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.00_Improved_Wolf_Model.html",
-  "sha256": "ec72ffcd82c647945df9f0598e2431a9e0853a0e439546012ac57719168d5cbf",
-  "size_bytes": 2159172,
-  "release_notes": "Improved Minecraft-style wolf model with better body proportions, detailed muzzle and face, ears, paws, animated legs, raised tail, improved shading, and a fitted tamed-wolf collar. Preserves wolf AI and taming."
+  "version": "5.18",
+  "filename": "Blockcraft_5.18_Clean_Mod_Runtime.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.18_Clean_Mod_Runtime.html",
+  "sha256": "2f00bd678aa81d41f282148e82309b1f8b043752df43cf0e6c78b9d6a703ded8",
+  "size_bytes": 2167666,
+  "release_notes": "Removes the Bedrock add-on compatibility layer and keeps the standalone HTML mod runtime and existing game systems."
 }
