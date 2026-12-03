@@ -1,8 +1,8 @@
 {
-  "version": "5.20",
-  "filename": "Blockcraft_5.20_Smarter_Mob_AI_NoStuck.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.20_Smarter_Mob_AI_NoStuck.html",
-  "sha256": "7bf5a13a595db66312c7639d4057a7f17db50b0a6f1f4f42edbc945f70c7bd2a",
-  "size_bytes": 2174634,
-  "release_notes": "Improves mob navigation: wandering ground mobs can pathfind around blocked terrain; stale routes are refreshed; movement stalls trigger route resets, escape steering, safe-position recovery for embedded mobs, and controlled jumps."
+  "version": "5.21",
+  "filename": "Blockcraft_5.21_World_Menu_Save_Fix.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.21_World_Menu_Save_Fix.html",
+  "sha256": "1339abce6544abb7f2dee34c67dbfa4bb300bf6e2394927d175f1acc6289167b",
+  "size_bytes": 2175918,
+  "release_notes": "Fixes the world menus: the Singleplayer world selector opens Save Management / Import through a shared save API; the pause menu has a Save / Manage Worlds button; Escape closes the save overlay without unpausing; IndexedDB failures can retry; world-load failures return to the selector."
 }
