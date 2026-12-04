@@ -1,8 +1,8 @@
 {
-  "version": "5.26",
-  "filename": "Blockcraft_5.26_Survival_Realism_Upgrade.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.26_Survival_Realism_Upgrade.html",
-  "sha256": "ee756f912635df2a43e154b5177ea5b48ec119d74dcca488e2dadc5541932eb3",
-  "size_bytes": 2191163,
-  "release_notes": "Adds physical mob-to-mob and mob-to-player collisions; Minecraft-style food saturation that drains before hunger; an underwater air supply, bubble HUD and drowning damage; and hostile zombie, skeleton and creeper spawns in dark caves during day or night. Raises the nearby Overworld mob cap to ten while keeping spawn attempts bounded."
+  "version": "5.27",
+  "filename": "Blockcraft_5.27_Return_To_Main_Menu.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.27_Return_To_Main_Menu.html",
+  "sha256": "96a50980856804ff0988eded6289dc58f69ef1871250fc8e88ae019625fb9088",
+  "size_bytes": 2198602,
+  "release_notes": "Adds a Back to Main Menu button to the in-game pause menu. It opens a choice to save and return, return without saving, or cancel. The save option creates or updates a dedicated Return Save for the current world seed without overwriting manually named saves; it returns to the title only after the save succeeds."
 }
