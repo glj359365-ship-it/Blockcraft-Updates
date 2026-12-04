@@ -7,7 +7,7 @@
     "https://raw.githack.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.33_Universal_Update_Resilience.html",
     "https://api.github.com/repos/glj359365-ship-it/Blockcraft-Updates/contents/Blockcraft_5.33_Universal_Update_Resilience.html?ref=main"
   ],
-  "sha256": "2751f0e40307263c843e93b40c7bdd8be9c298389952a350ae32fb0483dcd225",
-  "size_bytes": 2214356,
-  "release_notes": "Repairs the updater across all archived versions: tries multiple download hosts, adds a browser-independent SHA-256 fallback, retries the manifest from alternate hosts, and shows the actual failure reason."
+  "sha256": "4156de121582e76401b08e64fdb05f638087ba61cbe07a8284c314f3fe8b17f2",
+  "size_bytes": 2214350,
+  "release_notes": "Universal updater repair: retries the manifest and update download through multiple independent hosts, verifies integrity with Web Crypto or the built-in SHA-256 fallback, and displays the actual failure reason."
 }

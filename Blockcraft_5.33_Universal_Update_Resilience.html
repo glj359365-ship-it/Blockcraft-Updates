@@ -1053,8 +1053,8 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
     var stamp = Date.now();
     var urls = [
       MANIFEST_URL + '?_=' + stamp,
-      'https://cdn.jsdelivr.net/gh/glj359365-ship-it/Blockcraft-Updates@main/latest.json?_= '+stamp,
-      'https://raw.githack.com/glj359365-ship-it/Blockcraft-Updates/main/latest.json?_= '+stamp,
+      'https://cdn.jsdelivr.net/gh/glj359365-ship-it/Blockcraft-Updates@main/latest.json?_='+stamp,
+      'https://raw.githack.com/glj359365-ship-it/Blockcraft-Updates/main/latest.json?_='+stamp,
       'https://api.github.com/repos/glj359365-ship-it/Blockcraft-Updates/contents/latest.json?ref=main&_=' + stamp
     ];
     var failures = [];
@@ -1070,7 +1070,7 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
         var body = await response.text();
         var meta = JSON.parse(body);
         if (meta && meta.content && meta.encoding === 'base64') {
-          meta = JSON.parse(atob(String(meta.content).replace(/\\s/g, '')));
+          meta = JSON.parse(atob(String(meta.content).replace(/\s/g, '')));
         }
         if (!meta || !meta.version) throw new Error('invalid manifest response');
         return meta;
@@ -1187,10 +1187,10 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
           }
           downloadedText = decodeURIComponent(escape(binary));
         }
-        if (!/<html[\\s>]/i.test(downloadedText) || !/id=["']bcAutoUpdateAgent["']/i.test(downloadedText)) {
+        if (!/<html[\s>]/i.test(downloadedText) || !/id=["']bcAutoUpdateAgent["']/i.test(downloadedText)) {
           throw new Error('download is not a complete Blockcraft HTML build');
         }
-        var downloadedVersion = downloadedText.match(/CURRENT_VERSION\\s*=\\s*['"]([^'"]+)['"]/);
+        var downloadedVersion = downloadedText.match(/CURRENT_VERSION\s*=\s*['"]([^'"]+)['"]/);
         if (!downloadedVersion || String(downloadedVersion[1]) !== String(meta.version)) {
           throw new Error('downloaded HTML version does not match the manifest');
         }
