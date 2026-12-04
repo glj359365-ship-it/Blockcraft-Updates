@@ -1,13 +1,13 @@
 {
-  "version": "5.37",
-  "filename": "Blockcraft_5.37_Heavy_Rain_Ray_Tracing.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.37_Heavy_Rain_Ray_Tracing.html",
+  "version": "5.38",
+  "filename": "Blockcraft_5.38_Rain_Model_Ray_Tracing_Integration.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.38_Rain_Model_Ray_Tracing_Integration.html",
   "mirrors": [
-    "https://cdn.jsdelivr.net/gh/glj359365-ship-it/Blockcraft-Updates@main/Blockcraft_5.37_Heavy_Rain_Ray_Tracing.html",
-    "https://raw.githack.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.37_Heavy_Rain_Ray_Tracing.html",
-    "https://api.github.com/repos/glj359365-ship-it/Blockcraft-Updates/contents/Blockcraft_5.37_Heavy_Rain_Ray_Tracing.html?ref=main"
+    "https://cdn.jsdelivr.net/gh/glj359365-ship-it/Blockcraft-Updates@main/Blockcraft_5.38_Rain_Model_Ray_Tracing_Integration.html",
+    "https://raw.githack.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.38_Rain_Model_Ray_Tracing_Integration.html",
+    "https://api.github.com/repos/glj359365-ship-it/Blockcraft-Updates/contents/Blockcraft_5.38_Rain_Model_Ray_Tracing_Integration.html?ref=main"
   ],
-  "sha256": "b02085193be09a55e9109ff8cb28cb914e9da17c73eae5ac36541a39f3adf909",
-  "size_bytes": 2216483,
-  "release_notes": "Overhauls rain with denser, longer blue-gray streaks, heavier wind-driven precipitation, dark storm grading and nearer misty fog. Rain now produces animated drop rings on ray-traced water, stronger wet-ground reflections, extra light scattering around light sources and rain-mist scattering in the RT lighting pass. Temporal ray-tracing history resets as wetness changes so the response appears promptly. Preserves the Creative R rain keybind and updater integrity checks."
+  "sha256": "33852c147ffb723d381a9edf24da44bcbdb02f8b62186077d574273b9a63496e",
+  "size_bytes": 2222339,
+  "release_notes": "Replaces flat rain line segments with tapered 3D instanced raindrops. Rain renders after the ray-traced composite, is depth-tested against the traced world, and is shaded from the live ray-traced lighting buffer so it responds to voxel shadows, bounced light and nearby torch illumination. Strengthens rain-driven light scattering and exposed wet-surface reflections, removes the global brightness filter, and relaxes the overly-close storm fog."
 }
