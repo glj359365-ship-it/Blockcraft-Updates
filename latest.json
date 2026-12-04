@@ -1,8 +1,8 @@
 {
-  "version": "5.31",
-  "filename": "Blockcraft_5.31_Rain_Reflections_Refractive_Lighting.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.31_Rain_Reflections_Refractive_Lighting.html",
-  "sha256": "b30c12c4fdf9515f3ebebfb44aa876bc08c063235de6270efc202c6f2e2b02f5",
-  "size_bytes": 2207670,
-  "release_notes": "Connects rain wetness to the voxel ray tracer with rippled Fresnel water reflection/refraction and glossy rain-wet exposed surfaces. Strengthens direct and indirect light bleed from torches, glowstone, shroomlight and lava, and adds End Rod/End Crystal emission."
+  "version": "5.32",
+  "filename": "Blockcraft_5.32_GitHub_Updater_Fix.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.32_GitHub_Updater_Fix.html",
+  "sha256": "dca0b779220cf62fdea1b5ea0d4653acb99cc52c88a48db887c44c17a08b712c",
+  "size_bytes": 2207656,
+  "release_notes": "Fixes the GitHub updater's embedded version identifier. The updater now reports 5.32, matching the release manifest, so its downloaded-version verification no longer rejects each update as still being 5.27."
 }
