@@ -2,7 +2,7 @@
   "version": "5.29",
   "filename": "Blockcraft_5.29_Improved_Rain_Storm_Clouds.html",
   "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.29_Improved_Rain_Storm_Clouds.html",
-  "sha256": "8aec7f53966d3df881f23117e9e5c88638e40f0ca12b889c4a26f790f0d80cf8",
+  "sha256": "85d402918e5489a787a1f69029c26bfbcebb88b783d4cb2c06e5a355bf2b6a2b",
   "size_bytes": 2201058,
   "release_notes": "Improves rain with denser, longer wind-slanted streaks and gust variation; adds fuller layered instanced voxel storm clouds with darker undersides; darkens the Overworld during rain with a stormy sky, reduced sunlight and a gameplay-canvas-only gloom filter. Clear weather and snowy weather retain their normal brightness."
 }
