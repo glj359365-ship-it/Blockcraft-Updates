@@ -1,8 +1,8 @@
 {
-  "version": "5.30",
-  "filename": "Blockcraft_5.30_Isometric_Map_No_Black_Lines.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.30_Isometric_Map_No_Black_Lines.html",
-  "sha256": "1cb987f6c95893c65feb2638ff64dad53afcd29ccb2a09ed3b32c4452d1482a9",
-  "size_bytes": 2202690,
-  "release_notes": "Fixes black lines in the isometric map using per-tile colour underlays beneath textured faces, a stronger scale-aware face overlap and a non-black terrain-neutral map background. Existing map textures, painter order, zoom and loaded-chunk limits are preserved."
+  "version": "5.31",
+  "filename": "Blockcraft_5.31_Rain_Reflections_Refractive_Lighting.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.31_Rain_Reflections_Refractive_Lighting.html",
+  "sha256": "b30c12c4fdf9515f3ebebfb44aa876bc08c063235de6270efc202c6f2e2b02f5",
+  "size_bytes": 2207670,
+  "release_notes": "Connects rain wetness to the voxel ray tracer with rippled Fresnel water reflection/refraction and glossy rain-wet exposed surfaces. Strengthens direct and indirect light bleed from torches, glowstone, shroomlight and lava, and adds End Rod/End Crystal emission."
 }
