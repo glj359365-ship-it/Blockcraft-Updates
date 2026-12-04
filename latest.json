@@ -1,8 +1,13 @@
 {
-  "version": "5.32",
-  "filename": "Blockcraft_5.32_GitHub_Updater_Fix.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.32_GitHub_Updater_Fix.html",
-  "sha256": "dca0b779220cf62fdea1b5ea0d4653acb99cc52c88a48db887c44c17a08b712c",
-  "size_bytes": 2207656,
-  "release_notes": "Fixes the GitHub updater's embedded version identifier. The updater now reports 5.32, matching the release manifest, so its downloaded-version verification no longer rejects each update as still being 5.27."
+  "version": "5.33",
+  "filename": "Blockcraft_5.33_Universal_Update_Resilience.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.33_Universal_Update_Resilience.html",
+  "mirrors": [
+    "https://cdn.jsdelivr.net/gh/glj359365-ship-it/Blockcraft-Updates@main/Blockcraft_5.33_Universal_Update_Resilience.html",
+    "https://raw.githack.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.33_Universal_Update_Resilience.html",
+    "https://api.github.com/repos/glj359365-ship-it/Blockcraft-Updates/contents/Blockcraft_5.33_Universal_Update_Resilience.html?ref=main"
+  ],
+  "sha256": "2751f0e40307263c843e93b40c7bdd8be9c298389952a350ae32fb0483dcd225",
+  "size_bytes": 2214356,
+  "release_notes": "Repairs the updater across all archived versions: tries multiple download hosts, adds a browser-independent SHA-256 fallback, retries the manifest from alternate hosts, and shows the actual failure reason."
 }
