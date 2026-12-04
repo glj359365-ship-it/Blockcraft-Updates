@@ -1,13 +1,13 @@
 {
-  "version": "5.33",
-  "filename": "Blockcraft_5.33_Universal_Update_Resilience.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.33_Universal_Update_Resilience.html",
+  "version": "5.34",
+  "filename": "Blockcraft_5.34_Creative_Rain_Button.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.34_Creative_Rain_Button.html",
   "mirrors": [
-    "https://cdn.jsdelivr.net/gh/glj359365-ship-it/Blockcraft-Updates@main/Blockcraft_5.33_Universal_Update_Resilience.html",
-    "https://raw.githack.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.33_Universal_Update_Resilience.html",
-    "https://api.github.com/repos/glj359365-ship-it/Blockcraft-Updates/contents/Blockcraft_5.33_Universal_Update_Resilience.html?ref=main"
+    "https://cdn.jsdelivr.net/gh/glj359365-ship-it/Blockcraft-Updates@main/Blockcraft_5.34_Creative_Rain_Button.html",
+    "https://raw.githack.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.34_Creative_Rain_Button.html",
+    "https://api.github.com/repos/glj359365-ship-it/Blockcraft-Updates/contents/Blockcraft_5.34_Creative_Rain_Button.html?ref=main"
   ],
-  "sha256": "4156de121582e76401b08e64fdb05f638087ba61cbe07a8284c314f3fe8b17f2",
-  "size_bytes": 2214350,
-  "release_notes": "Universal updater repair: retries the manifest and update download through multiple independent hosts, verifies integrity with Web Crypto or the built-in SHA-256 fallback, and displays the actual failure reason."
+  "sha256": "3e1dd3ff5ce0ed2aa2181d5e1776fd1d2e3dd8f7dab2e261b488b37a1f5e80fd",
+  "size_bytes": 2215885,
+  "release_notes": "Adds a Creative-only Start Rain button in the overworld. It starts the existing rain weather system and its cloud, rain, wetness, and lighting effects. Retains the resilient updater from 5.33."
 }
