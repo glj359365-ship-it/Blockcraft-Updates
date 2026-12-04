@@ -7,7 +7,7 @@
     "https://raw.githack.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.38_Rain_Model_Ray_Tracing_Integration.html",
     "https://api.github.com/repos/glj359365-ship-it/Blockcraft-Updates/contents/Blockcraft_5.38_Rain_Model_Ray_Tracing_Integration.html?ref=main"
   ],
-  "sha256": "adc2fd8b805443102c662e312460f899ba506818a7d7bd1135852472adb04dd5",
+  "sha256": "33852c147ffb723d381a9edf24da44bcbdb02f8b62186077d574273b9a63496e",
   "size_bytes": 2222339,
   "release_notes": "Replaces flat rain line segments with tapered 3D instanced raindrops. Rain renders after the ray-traced composite, is depth-tested against the traced world, and is shaded from the live ray-traced lighting buffer so it responds to voxel shadows, bounced light and nearby torch illumination. Strengthens rain-driven light scattering and exposed wet-surface reflections, removes the global brightness filter, and relaxes the overly-close storm fog."
 }
