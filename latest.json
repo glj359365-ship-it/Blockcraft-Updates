@@ -1,13 +1,13 @@
 {
-  "version": "5.34",
-  "filename": "Blockcraft_5.34_Creative_Rain_Button.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.34_Creative_Rain_Button.html",
+  "version": "5.35",
+  "filename": "Blockcraft_5.35_Creative_Rain_Keybind.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.35_Creative_Rain_Keybind.html",
   "mirrors": [
-    "https://cdn.jsdelivr.net/gh/glj359365-ship-it/Blockcraft-Updates@main/Blockcraft_5.34_Creative_Rain_Button.html",
-    "https://raw.githack.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.34_Creative_Rain_Button.html",
-    "https://api.github.com/repos/glj359365-ship-it/Blockcraft-Updates/contents/Blockcraft_5.34_Creative_Rain_Button.html?ref=main"
+    "https://cdn.jsdelivr.net/gh/glj359365-ship-it/Blockcraft-Updates@main/Blockcraft_5.35_Creative_Rain_Keybind.html",
+    "https://raw.githack.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.35_Creative_Rain_Keybind.html",
+    "https://api.github.com/repos/glj359365-ship-it/Blockcraft-Updates/contents/Blockcraft_5.35_Creative_Rain_Keybind.html?ref=main"
   ],
-  "sha256": "3e1dd3ff5ce0ed2aa2181d5e1776fd1d2e3dd8f7dab2e261b488b37a1f5e80fd",
-  "size_bytes": 2215885,
-  "release_notes": "Adds a Creative-only Start Rain button in the overworld. It starts the existing rain weather system and its cloud, rain, wetness, and lighting effects. Retains the resilient updater from 5.33."
+  "sha256": "641debc7b08e695b9c22057d41f20f63e7f4969bcbe94011c0afc29f337c6ef4",
+  "size_bytes": 2214634,
+  "release_notes": "Replaces the Creative-only on-screen Start Rain button with the R keybind. Press R while in the locked, overworld Creative game to start the existing rain effects. Preserves the resilient updater."
 }
