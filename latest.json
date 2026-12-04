@@ -1,8 +1,8 @@
 {
-  "version": "5.27",
-  "filename": "Blockcraft_5.27_Return_To_Main_Menu.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.27_Return_To_Main_Menu.html",
-  "sha256": "96a50980856804ff0988eded6289dc58f69ef1871250fc8e88ae019625fb9088",
-  "size_bytes": 2198602,
-  "release_notes": "Adds a Back to Main Menu button to the in-game pause menu. It opens a choice to save and return, return without saving, or cancel. The save option creates or updates a dedicated Return Save for the current world seed without overwriting manually named saves; it returns to the title only after the save succeeds."
+  "version": "5.28",
+  "filename": "Blockcraft_5.28_Slow_Drowning_Isometric_Gap_Fix.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.28_Slow_Drowning_Isometric_Gap_Fix.html",
+  "sha256": "0214eb0b61039b022eec9c1b742180257a6d6b21330426dc2706e590829b6bb6",
+  "size_bytes": 2199362,
+  "release_notes": "Fixes drowning damage so the 15-second air supply is not accumulated as damage time; after air is depleted, health decreases by half a heart every two seconds. Fixes black seams in the isometric world map with scale-aware face overlap and pixelated canvas scaling."
 }
