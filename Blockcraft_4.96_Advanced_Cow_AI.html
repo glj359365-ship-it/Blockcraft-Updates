@@ -550,6 +550,11 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
   var lastHomePanelState = 'checking';
   var lastHomePanelMeta = null;
   var menuRepairObserver = null;
+  // File System Access API handle for the currently installed Blockcraft HTML file.
+  // The handle is stored in IndexedDB so future updates can reuse it.
+  var targetFileHandle = null;
+  var handleDbPromise = null;
+  var installedUpdatePendingReload = false;
 
   function versionParts(value) {
     return String(value || '').split(/[.+-]/).map(function (part) {
@@ -620,7 +625,7 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
     overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-hidden', 'true');
     overlay.setAttribute('aria-labelledby', 'bcUpdateTitle');
-    overlay.innerHTML = '<div class="bcucard"><div class="bcubrand">BLOCKCRAFT · UPDATE CENTER</div><div class="bcuspinner" id="bcUpdateSpinner"><span class="bcuspin" aria-hidden="true"></span></div><h2 id="bcUpdateTitle">Update available</h2><p class="bcudetail" id="bcUpdateDetail">A new version is ready.</p><div class="bcuprogressrow" id="bcUpdateProgressRow"><div class="bcutrack" role="progressbar" aria-label="Update download progress" aria-valuemin="0" aria-valuemax="100" id="bcUpdateTrack"><div class="bcubar bcuindeterminate" id="bcUpdateBar"></div></div><span class="bcupercent" id="bcUpdatePercent">…</span></div><p class="bcustep" id="bcUpdateStep">Nothing will download until you press Start Update.</p><div class="bcuactions"><button class="bcustart" id="bcUpdateStart" type="button" hidden>Start Update</button><button class="bcudownload" id="bcUpdateDownload" type="button" hidden>Download Updated Game</button><button id="bcUpdateClose" type="button" hidden>Close</button></div></div>';
+    overlay.innerHTML = '<div class="bcucard"><div class="bcubrand">BLOCKCRAFT · UPDATE CENTER</div><div class="bcuspinner" id="bcUpdateSpinner"><span class="bcuspin" aria-hidden="true"></span></div><h2 id="bcUpdateTitle">Update available</h2><p class="bcudetail" id="bcUpdateDetail">A new version is ready.</p><div class="bcuprogressrow" id="bcUpdateProgressRow"><div class="bcutrack" role="progressbar" aria-label="Update download progress" aria-valuemin="0" aria-valuemax="100" id="bcUpdateTrack"><div class="bcubar bcuindeterminate" id="bcUpdateBar"></div></div><span class="bcupercent" id="bcUpdatePercent">…</span></div><p class="bcustep" id="bcUpdateStep">The update will be downloaded, verified and written into your existing HTML file.</p><div class="bcuactions"><button class="bcustart" id="bcUpdateStart" type="button" hidden>Update This File</button><button class="bcudownload" id="bcUpdateDownload" type="button" hidden>Download Instead</button><button id="bcUpdateClose" type="button" hidden>Close</button></div></div>';
     document.body.appendChild(overlay);
 
     var bar = overlay.querySelector('#bcUpdateBar');
@@ -630,12 +635,13 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
     var downloadButton = overlay.querySelector('#bcUpdateDownload');
     var closeButton = overlay.querySelector('#bcUpdateClose');
     startButton.addEventListener('click', function () {
-      if (pendingMeta) runUpdate(pendingMeta);
+      if (installedUpdatePendingReload) { window.location.reload(); return; }
+      if (pendingMeta) requestInPlaceUpdate(pendingMeta);
     });
     closeButton.addEventListener('click', hideProgress);
     downloadButton.addEventListener('click', function () {
       if (startDownload()) {
-        overlay.querySelector('#bcUpdateStep').textContent = 'The updated HTML file was requested. Open that downloaded file to play the new version.';
+        overlay.querySelector('#bcUpdateStep').textContent = 'A separate copy was downloaded. Your currently open game file was not changed.';
         downloadButton.textContent = 'Download Again';
       }
     });
@@ -671,13 +677,13 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
     pendingMeta = meta;
     window.clearTimeout(uiHideTimer);
     visual.title.textContent = 'Update available!';
-    visual.detail.textContent = 'Blockcraft ' + String(meta.version) + ' is available. Start the update when you are ready.';
-    visual.step.textContent = 'No game file is downloaded automatically. Press Start Update to begin.';
+    visual.detail.textContent = 'Blockcraft ' + String(meta.version) + ' is available. Install it directly into the HTML file you are currently using.';
+    visual.step.textContent = 'Press Update This File. The first time, choose the existing Blockcraft HTML file in the browser picker.';
     visual.spinner.style.display = 'none';
     visual.progressRow.style.display = 'none';
     visual.startButton.hidden = false;
     visual.startButton.disabled = false;
-    visual.startButton.textContent = 'Start Update';
+    visual.startButton.textContent = 'Update This File';
     visual.downloadButton.hidden = true;
     visual.closeButton.hidden = false;
     visual.overlay.style.display = 'flex';
@@ -690,8 +696,8 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
     window.clearTimeout(uiHideTimer);
     hideChecking();
     visual.title.textContent = 'Updating Blockcraft';
-    visual.detail.textContent = 'Downloading version ' + String(version) + '. ' + (detail || 'Please keep this tab open while the update downloads.');
-    visual.step.textContent = 'Please keep this tab open while the update downloads.';
+    visual.detail.textContent = 'Preparing version ' + String(version) + '. ' + (detail || 'The existing HTML file will be updated in place.');
+    visual.step.textContent = 'Your original file will not be changed until the complete update is downloaded and verified.';
     visual.spinner.style.display = 'flex';
     visual.progressRow.style.display = 'flex';
     visual.bar.style.width = '0%';
@@ -722,26 +728,98 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
     if (detail) ui.step.textContent = detail;
   }
 
-  function showReady(meta) {
+  function showInstalled(meta, handle) {
     var visual = ensureVisuals();
-    visual.title.textContent = 'Update ready!';
-    visual.detail.textContent = 'Blockcraft ' + String(meta.version) + ' has been downloaded and verified.';
-    visual.step.textContent = 'This is the complete replacement HTML: added code is included and removed code is gone. Download it, then open the new file. Your current world saves are not changed.';
+    installedUpdatePendingReload = true;
+    visual.title.textContent = 'Update installed into this file!';
+    visual.detail.textContent = 'Blockcraft ' + String(meta.version) + ' was written into your existing file: ' + String(handle && handle.name || 'Blockcraft HTML file') + '. You are still playing the current session.';
+    visual.step.textContent = 'Keep playing, save your world, then press Restart Game to load the new code from this same HTML file. You can close this panel and restart later.';
     visual.spinner.style.display = 'none';
     visual.progressRow.style.display = 'flex';
     visual.bar.classList.remove('bcuindeterminate');
     visual.bar.style.width = '100%';
     visual.percent.textContent = '100%';
     visual.track.setAttribute('aria-valuenow', '100');
-    visual.startButton.hidden = true;
-    visual.downloadButton.hidden = false;
-    visual.downloadButton.textContent = 'Download Updated Game';
+    visual.startButton.hidden = false;
+    visual.startButton.disabled = false;
+    visual.startButton.textContent = 'Restart Game';
+    visual.downloadButton.hidden = true;
     visual.closeButton.hidden = false;
     visual.overlay.style.display = 'flex';
     visual.overlay.setAttribute('aria-hidden', 'false');
     updateInProgress = false;
-    updateMenuNotice(meta, 'ready');
-    updateHomeUpdatePanel('ready', meta);
+    updateMenuNotice(meta, 'installed');
+    updateHomeUpdatePanel('installed', meta);
+  }
+
+  function showFallbackReady(meta, reason) {
+    var visual = ensureVisuals();
+    visual.title.textContent = 'Verified update ready';
+    visual.detail.textContent = 'Version ' + String(meta.version) + ' is verified, but this browser could not write to the selected HTML file. Your current game file is unchanged.';
+    if (reason === 'unsupported') {
+      visual.step.textContent = 'Direct installation needs a browser with the File System Access API. You can still download a separate copy, or open this game in a supported desktop Chromium browser.';
+      visual.startButton.hidden = true;
+    } else if (reason === 'cancelled') {
+      visual.step.textContent = 'The file picker was cancelled. Nothing was changed. Press Try In-Place Again to select your current Blockcraft HTML file.';
+      visual.startButton.hidden = false;
+    } else {
+      visual.step.textContent = 'Nothing was overwritten. Press Try In-Place Again and select the HTML file you are currently playing, or use Download Instead as a fallback.';
+      visual.startButton.hidden = false;
+    }
+    visual.spinner.style.display = 'none';
+    visual.progressRow.style.display = 'flex';
+    visual.bar.classList.remove('bcuindeterminate');
+    visual.bar.style.width = '100%';
+    visual.percent.textContent = '100%';
+    visual.track.setAttribute('aria-valuenow', '100');
+    visual.startButton.disabled = false;
+    visual.startButton.textContent = 'Try In-Place Again';
+    visual.downloadButton.hidden = !preparedDownload;
+    visual.downloadButton.textContent = 'Download Instead';
+    visual.closeButton.hidden = false;
+    visual.overlay.style.display = 'flex';
+    visual.overlay.setAttribute('aria-hidden', 'false');
+    updateInProgress = false;
+    updateMenuNotice(meta, 'fallback');
+    updateHomeUpdatePanel('fallback', meta);
+  }
+
+  function showUpdateCancelled(meta) {
+    var visual = ensureVisuals();
+    visual.title.textContent = 'Update cancelled';
+    visual.detail.textContent = 'No update was installed and your current HTML file was not changed.';
+    visual.step.textContent = 'Press Try Again and choose the same Blockcraft HTML file when the browser file picker opens.';
+    visual.spinner.style.display = 'none';
+    visual.progressRow.style.display = 'none';
+    visual.startButton.hidden = false;
+    visual.startButton.disabled = false;
+    visual.startButton.textContent = 'Try Again';
+    visual.downloadButton.hidden = true;
+    visual.closeButton.hidden = false;
+    visual.overlay.style.display = 'flex';
+    visual.overlay.setAttribute('aria-hidden', 'false');
+    updateInProgress = false;
+    updateMenuNotice(meta, 'available');
+    updateHomeUpdatePanel('available', meta);
+  }
+
+  function showPermissionRequired(meta) {
+    var visual = ensureVisuals();
+    visual.title.textContent = 'Allow Blockcraft to update this file';
+    visual.detail.textContent = 'The existing Blockcraft HTML file is selected. The browser needs your approval before it can write the update into that file.';
+    visual.step.textContent = 'Press Grant Access & Install, then approve the browser permission prompt. No separate HTML download is needed.';
+    visual.spinner.style.display = 'none';
+    visual.progressRow.style.display = 'none';
+    visual.startButton.hidden = false;
+    visual.startButton.disabled = false;
+    visual.startButton.textContent = 'Grant Access & Install';
+    visual.downloadButton.hidden = true;
+    visual.closeButton.hidden = false;
+    visual.overlay.style.display = 'flex';
+    visual.overlay.setAttribute('aria-hidden', 'false');
+    updateInProgress = false;
+    updateMenuNotice(meta, 'permission');
+    updateHomeUpdatePanel('permission', meta);
   }
 
   function hideProgress() {
@@ -754,14 +832,16 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
   function showUpdateError(meta, error) {
     var visual = ensureVisuals();
     visual.title.textContent = 'Update could not finish';
-    visual.detail.textContent = 'The download or verification did not complete. Your current game is unchanged.';
-    visual.step.textContent = 'Check your connection, then press Try Again when you are ready.';
+    var reason = error && error.message ? String(error.message) : 'Unknown updater error';
+    visual.detail.textContent = 'The update was not verified, so your current game is unchanged. ' + reason.slice(0, 180);
+    visual.step.textContent = 'The updater tried alternate download routes. Check the connection, then press Try In-Place Again.';
     visual.spinner.style.display = 'none';
     visual.progressRow.style.display = 'none';
     visual.startButton.hidden = !meta;
     visual.startButton.disabled = false;
-    visual.startButton.textContent = 'Try Again';
-    visual.downloadButton.hidden = true;
+    visual.startButton.textContent = 'Try In-Place Again';
+    visual.downloadButton.hidden = !preparedDownload;
+    visual.downloadButton.textContent = 'Download Instead';
     visual.closeButton.hidden = false;
     visual.overlay.style.display = 'flex';
     visual.overlay.setAttribute('aria-hidden', 'false');
@@ -808,6 +888,151 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
     return bytes.buffer;
   }
 
+  function openHandleDatabase() {
+    if (handleDbPromise) return handleDbPromise;
+    handleDbPromise = new Promise(function (resolve) {
+      if (!window.indexedDB) { resolve(null); return; }
+      var request;
+      try { request = window.indexedDB.open('BlockcraftUpdaterFiles', 1); }
+      catch (_) { resolve(null); return; }
+      request.onupgradeneeded = function () {
+        var db = request.result;
+        if (!db.objectStoreNames.contains('handles')) db.createObjectStore('handles');
+      };
+      request.onsuccess = function () { resolve(request.result); };
+      request.onerror = function () { resolve(null); };
+      request.onblocked = function () { resolve(null); };
+    });
+    return handleDbPromise;
+  }
+
+  async function loadSavedTargetHandle() {
+    var db = await openHandleDatabase();
+    if (!db) return;
+    try {
+      var handle = await new Promise(function (resolve) {
+        var tx = db.transaction('handles', 'readonly');
+        var request = tx.objectStore('handles').get('current-game-file');
+        request.onsuccess = function () { resolve(request.result || null); };
+        request.onerror = function () { resolve(null); };
+      });
+      if (handle && typeof handle.createWritable === 'function') targetFileHandle = handle;
+    } catch (_) {}
+  }
+
+  async function saveTargetHandle(handle) {
+    targetFileHandle = handle || null;
+    var db = await openHandleDatabase();
+    if (!db || !handle) return;
+    try {
+      await new Promise(function (resolve) {
+        var tx = db.transaction('handles', 'readwrite');
+        tx.objectStore('handles').put(handle, 'current-game-file');
+        tx.oncomplete = function () { resolve(); };
+        tx.onerror = function () { resolve(); };
+        tx.onabort = function () { resolve(); };
+      });
+    } catch (_) {}
+  }
+
+  async function validateCurrentGameFile(handle) {
+    if (!handle || typeof handle.getFile !== 'function' || typeof handle.createWritable !== 'function') {
+      throw new Error('This browser did not provide a writable HTML file handle.');
+    }
+    var file = await handle.getFile();
+    var name = String(handle.name || file.name || '');
+    if (!/\.html?$/i.test(name)) throw new Error('Choose the existing Blockcraft .html file, not a folder or another file.');
+    if (file.size < 100000) throw new Error('The selected file is too small to be the Blockcraft game.');
+    var source = await file.text();
+    if (!/<html[\s>]/i.test(source) || !/id=["']bcAutoUpdateAgent["']/i.test(source)) {
+      throw new Error('The selected file is not a Blockcraft HTML build with the updater installed.');
+    }
+    return true;
+  }
+
+  // Called directly from a real button click, before any network awaits, so the
+  // browser can display its native file picker/permission prompt when required.
+  function acquireWritableTargetFromClick() {
+    if (typeof window.showOpenFilePicker !== 'function') {
+      return Promise.resolve({ handle: null, reason: 'unsupported' });
+    }
+
+    if (targetFileHandle && typeof targetFileHandle.requestPermission === 'function') {
+      var permissionRequest;
+      try { permissionRequest = targetFileHandle.requestPermission({ mode: 'readwrite' }); }
+      catch (_) { permissionRequest = Promise.resolve('denied'); }
+      return Promise.resolve(permissionRequest).then(async function (permission) {
+        if (permission !== 'granted') {
+          targetFileHandle = null;
+          return { handle: null, reason: 'permission' };
+        }
+        try {
+          await validateCurrentGameFile(targetFileHandle);
+          return { handle: targetFileHandle, reason: 'saved_handle' };
+        } catch (error) {
+          targetFileHandle = null;
+          return { handle: null, reason: 'invalid_file', error: error };
+        }
+      });
+    }
+
+    var pickerPromise;
+    try {
+      pickerPromise = window.showOpenFilePicker({
+        multiple: false,
+        types: [{ description: 'Blockcraft HTML game', accept: { 'text/html': ['.html', '.htm'] } }]
+      });
+    } catch (error) {
+      return Promise.resolve({ handle: null, reason: 'picker_error', error: error });
+    }
+    return pickerPromise.then(async function (handles) {
+      var handle = handles && handles[0];
+      if (!handle) return { handle: null, reason: 'cancelled' };
+      try {
+        await validateCurrentGameFile(handle);
+        await saveTargetHandle(handle);
+        var permission = typeof handle.queryPermission === 'function'
+          ? await handle.queryPermission({ mode: 'readwrite' }) : 'granted';
+        if (permission !== 'granted') return { handle: null, reason: 'permission_required' };
+        return { handle: handle, reason: 'selected' };
+      } catch (error) {
+        return { handle: null, reason: 'invalid_file', error: error };
+      }    }).catch(function (error) {
+      if (error && error.name === 'AbortError') return { handle: null, reason: 'cancelled' };
+      return { handle: null, reason: 'picker_error', error: error };
+    });
+  }
+
+  function makeFallbackDownload(bytes, meta) {
+    if (preparedDownload && preparedDownload.url) {
+      try { URL.revokeObjectURL(preparedDownload.url); } catch (_) {}
+    }
+    var url = URL.createObjectURL(new Blob([bytes], { type: 'text/html;charset=utf-8' }));
+    preparedDownload = {
+      url: url,
+      filename: safeFilename(meta.filename, meta.version),
+      version: String(meta.version)
+    };
+  }
+
+  async function writeUpdateIntoExistingFile(handle, bytes) {
+    await validateCurrentGameFile(handle);
+    var writable = await handle.createWritable({ keepExistingData: false });
+    try {
+      await writable.write(new Blob([bytes], { type: 'text/html;charset=utf-8' }));
+      await writable.close();
+    } catch (error) {
+      try { await writable.abort(); } catch (_) {}
+      throw error;
+    }
+  }
+
+  function requestInPlaceUpdate(meta) {
+    if (busy || !meta) return;
+    var targetPromise = acquireWritableTargetFromClick();
+    runUpdate(meta, targetPromise);
+  }
+
   function startDownload() {
     if (!preparedDownload || !preparedDownload.url) return false;
     var link = document.createElement('a');
@@ -821,45 +1046,203 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
     return true;
   }
 
-  async function runUpdate(meta) {
+
+  // Update transport: try multiple independent hosts and verify every byte before installation.
+  async function fetchUpdateManifest() {
+    var stamp = Date.now();
+    var urls = [
+      MANIFEST_URL + '?_=' + stamp,
+      'https://cdn.jsdelivr.net/gh/glj359365-ship-it/Blockcraft-Updates@main/latest.json?_='+stamp,
+      'https://raw.githack.com/glj359365-ship-it/Blockcraft-Updates/main/latest.json?_='+stamp,
+      'https://api.github.com/repos/glj359365-ship-it/Blockcraft-Updates/contents/latest.json?ref=main&_=' + stamp
+    ];
+    var failures = [];
+    for (var i = 0; i < urls.length; i++) {
+      var url = urls[i].replace('?_= ', '?_=');
+      try {
+        var headers = url.indexOf('api.github.com') >= 0
+          ? { 'Accept': 'application/vnd.github.raw+json' } : { 'Accept': 'application/json' };
+        var response = await fetch(url, {
+          method: 'GET', cache: 'no-store', mode: 'cors', credentials: 'omit', headers: headers
+        });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        var body = await response.text();
+        var meta = JSON.parse(body);
+        if (meta && meta.content && meta.encoding === 'base64') {
+          meta = JSON.parse(atob(String(meta.content).replace(/\s/g, '')));
+        }
+        if (!meta || !meta.version) throw new Error('invalid manifest response');
+        return meta;
+      } catch (error) {
+        failures.push((url.indexOf('api.github.com') >= 0 ? 'GitHub API' : (url.indexOf('jsdelivr') >= 0 ? 'CDN' : 'GitHub raw')) + ': ' + String(error && error.message || error));
+      }
+    }
+    throw new Error('Could not load latest.json. ' + failures.join(' | ').slice(0, 220));
+  }
+
+  function sha256Fallback(input) {
+    var K = [
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ];
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var length = input.length;
+    var paddedLength = ((length + 9 + 63) >> 6) << 6;
+    var padded = new Uint8Array(paddedLength);
+    padded.set(input);
+    padded[length] = 0x80;
+    var view = new DataView(padded.buffer);
+    var bitLength = length * 8;
+    view.setUint32(paddedLength - 8, Math.floor(bitLength / 4294967296));
+    view.setUint32(paddedLength - 4, bitLength >>> 0);
+    var words = new Uint32Array(64);
+    function rotr(value, bits) { return (value >>> bits) | (value << (32 - bits)); }
+    for (var offset = 0; offset < paddedLength; offset += 64) {
+      for (var i = 0; i < 16; i++) words[i] = view.getUint32(offset + i * 4);
+      for (var j = 16; j < 64; j++) {
+        var x = words[j - 15], y = words[j - 2];
+        var s0 = rotr(x, 7) ^ rotr(x, 18) ^ (x >>> 3);
+        var s1 = rotr(y, 17) ^ rotr(y, 19) ^ (y >>> 10);
+        words[j] = (words[j - 16] + s0 + words[j - 7] + s1) >>> 0;
+      }
+      var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+      for (var t = 0; t < 64; t++) {
+        var S1 = rotr(e,6) ^ rotr(e,11) ^ rotr(e,25);
+        var choice = (e & f) ^ (~e & g);
+        var t1 = (h + S1 + choice + K[t] + words[t]) >>> 0;
+        var S0 = rotr(a,2) ^ rotr(a,13) ^ rotr(a,22);
+        var majority = (a & b) ^ (a & c) ^ (b & c);
+        var t2 = (S0 + majority) >>> 0;
+        h=g; g=f; f=e; e=(d+t1)>>>0; d=c; c=b; b=a; a=(t1+t2)>>>0;
+      }
+      H = [
+        (H[0]+a)>>>0,(H[1]+b)>>>0,(H[2]+c)>>>0,(H[3]+d)>>>0,
+        (H[4]+e)>>>0,(H[5]+f)>>>0,(H[6]+g)>>>0,(H[7]+h)>>>0
+      ];
+    }
+    return H.map(function (n) { return n.toString(16).padStart(8, '0'); }).join('');
+  }
+
+  async function updateSha256(buffer) {
+    try {
+      if (window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === 'function') {
+        var digest = await window.crypto.subtle.digest('SHA-256', buffer);
+        return Array.prototype.map.call(new Uint8Array(digest), function (byte) {
+          return byte.toString(16).padStart(2, '0');
+        }).join('');
+      }
+    } catch (_) {}
+    return sha256Fallback(new Uint8Array(buffer));
+  }
+
+  async function fetchAndVerifyUpdate(meta) {
+    var filename = safeFilename(meta.filename, meta.version);
+    var stamp = Date.now();
+    var urls = [];
+    if (Array.isArray(meta.mirrors)) urls = urls.concat(meta.mirrors);
+    if (meta.download_url) urls.push(meta.download_url);
+    urls.push('https://cdn.jsdelivr.net/gh/glj359365-ship-it/Blockcraft-Updates@main/' + encodeURIComponent(filename) + '?_=' + stamp);
+    urls.push('https://raw.githack.com/glj359365-ship-it/Blockcraft-Updates/main/' + encodeURIComponent(filename) + '?_=' + stamp);
+    urls.push('https://api.github.com/repos/glj359365-ship-it/Blockcraft-Updates/contents/' + encodeURIComponent(filename) + '?ref=main&_=' + stamp);
+    var seen = [];
+    var failures = [];
+    for (var i = 0; i < urls.length; i++) {
+      var url = urls[i];
+      if (!url || seen.indexOf(url) >= 0) continue;
+      seen.push(url);
+      var controller = typeof AbortController === 'function' ? new AbortController() : null;
+      var timeout = window.setTimeout(function (c) { return function () { if (c) c.abort(); }; }(controller), 30000);
+      try {
+        setProgress(3, 'Trying update source ' + (seen.length) + '…');
+        var headers = url.indexOf('api.github.com') >= 0
+          ? { 'Accept': 'application/vnd.github.raw+json' } : { 'Accept': 'text/html,*/*' };
+        var options = { method: 'GET', cache: 'no-store', mode: 'cors', credentials: 'omit', headers: headers };
+        if (controller) options.signal = controller.signal;
+        var response = await fetch(url, options);
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        var bytes = await readDownload(response, meta.size_bytes);
+        if (meta.size_bytes && bytes.byteLength !== Number(meta.size_bytes)) {
+          throw new Error('size mismatch (' + formatBytes(bytes.byteLength) + ')');
+        }
+        setProgress(88, 'Download received. Verifying SHA-256…');
+        var actualHash = await updateSha256(bytes);
+        if (actualHash.toLowerCase() !== String(meta.sha256).toLowerCase()) {
+          throw new Error('SHA-256 mismatch');
+        }
+        var downloadedText;
+        if (typeof TextDecoder === 'function') {
+          downloadedText = new TextDecoder('utf-8').decode(bytes);
+        } else {
+          var binary = '';
+          var view = new Uint8Array(bytes);
+          for (var p = 0; p < view.length; p += 8192) {
+            binary += String.fromCharCode.apply(null, view.subarray(p, p + 8192));
+          }
+          downloadedText = decodeURIComponent(escape(binary));
+        }
+        if (!/<html[\s>]/i.test(downloadedText) || !/id=["']bcAutoUpdateAgent["']/i.test(downloadedText)) {
+          throw new Error('download is not a complete Blockcraft HTML build');
+        }
+        var downloadedVersion = downloadedText.match(/CURRENT_VERSION\s*=\s*['"]([^'"]+)['"]/);
+        if (!downloadedVersion || String(downloadedVersion[1]) !== String(meta.version)) {
+          throw new Error('downloaded HTML version does not match the manifest');
+        }
+        return bytes;
+      } catch (error) {
+        var message = String(error && error.message || error || 'unknown error');
+        failures.push((url.indexOf('jsdelivr') >= 0 ? 'CDN' : (url.indexOf('githack') >= 0 ? 'Mirror' : (url.indexOf('api.github.com') >= 0 ? 'GitHub API' : 'GitHub raw'))) + ': ' + message.slice(0, 90));
+      } finally {
+        window.clearTimeout(timeout);
+      }
+    }
+    throw new Error('All download sources failed. ' + failures.join(' | ').slice(0, 300));
+  }
+
+  async function runUpdate(meta, targetPromise) {
     if (busy || !meta) return;
     busy = true;
-    showProgress(meta.version, 'You started the update. Connecting to the update server…');
+    showProgress(meta.version, 'Connecting to GitHub and preparing an in-place update…');
     updateHomeUpdatePanel('busy', meta);
+    var verified = false;
+    var bytes = null;
+    var target = null;
     try {
-      if (!meta.download_url || !meta.sha256 || !window.crypto || !window.crypto.subtle) {
-        throw new Error('update verification unavailable');
+      if (!meta.download_url || !meta.sha256) {
+        throw new Error('The update manifest is missing its download URL or SHA-256 checksum.');
       }
-      setProgress(3, 'Connecting to the update server…');
-      var fileResponse = await fetch(meta.download_url, {
-        method: 'GET', cache: 'no-store', mode: 'cors', credentials: 'omit'
-      });
-      if (!fileResponse.ok) throw new Error('update file unavailable');
-      var bytes = await readDownload(fileResponse, meta.size_bytes);
-      if (meta.size_bytes && bytes.byteLength !== Number(meta.size_bytes)) {
-        throw new Error('update size mismatch');
+      var target = await (targetPromise || Promise.resolve({ handle: null, reason: 'unsupported' }));
+      if (target && target.reason === 'cancelled') {
+        showUpdateCancelled(meta);
+        return;
       }
-      setProgress(88, 'Download complete. Verifying the update…');
-      var digest = await window.crypto.subtle.digest('SHA-256', bytes);
-      var actualHash = Array.prototype.map.call(new Uint8Array(digest), function (byte) {
-        return byte.toString(16).padStart(2, '0');
-      }).join('');
-      if (actualHash.toLowerCase() !== String(meta.sha256).toLowerCase()) {
-        throw new Error('update checksum mismatch');
+      if (target && target.reason === 'permission_required') {
+        showPermissionRequired(meta);
+        return;
       }
-      setProgress(97, 'Update verified. Preparing the new HTML file…');
-      if (preparedDownload && preparedDownload.url) {
-        try { URL.revokeObjectURL(preparedDownload.url); } catch (_) {}
+      var bytes = await fetchAndVerifyUpdate(meta);
+      verified = true;
+      setProgress(95, 'Update verified. Installing into your existing HTML file…');
+      if (target && target.handle) {
+        await writeUpdateIntoExistingFile(target.handle, bytes);
+        preparedDownload = null;
+        showInstalled(meta, target.handle);
+      } else {
+        makeFallbackDownload(bytes, meta);
+        showFallbackReady(meta, target && target.reason || 'unsupported');
       }
-      var url = URL.createObjectURL(new Blob([bytes], { type: 'text/html;charset=utf-8' }));
-      preparedDownload = {
-        url: url,
-        filename: safeFilename(meta.filename, meta.version),
-        version: String(meta.version)
-      };
-      showReady(meta);
     } catch (error) {
-      showUpdateError(meta, error);
+      // Only offer a fallback copy after integrity and version verification passed.
+      if (verified && bytes && !preparedDownload) {
+        try { makeFallbackDownload(bytes, meta); } catch (_) {}
+      }
+      if (verified && preparedDownload) showFallbackReady(meta, 'write_failed');
+      else showUpdateError(meta, error);
     } finally {
       hideChecking();
       busy = false;
@@ -893,9 +1276,10 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
       menuNoticeButton.className = 'btn';
       menuNoticeButton.style.cssText = 'width:min(360px,100%);margin:0 auto;background:linear-gradient(#5fbf3f,#2f7f22);border-color:#b6ef96 #193e14 #193e14 #b6ef96;';
       menuNoticeButton.addEventListener('click', function () {
+        if (installedUpdatePendingReload) { window.location.reload(); return; }
         if (preparedDownload && preparedDownload.url) {
           if (startDownload()) {
-            menuNoticeText.textContent = 'The updated HTML file was requested. Open that downloaded file to play version ' + String(preparedDownload.version) + '.';
+            menuNoticeText.textContent = 'A separate copy was downloaded. Your original game file is unchanged.';
             menuNoticeButton.textContent = 'Download Again';
           }
           return;
@@ -903,7 +1287,7 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
         if (pendingMeta && !busy) {
           menuNoticeButton.disabled = true;
           updateMenuNotice(pendingMeta, 'busy');
-          runUpdate(pendingMeta);
+          requestInPlaceUpdate(pendingMeta);
         }
       });
 
@@ -927,8 +1311,23 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
       menuNoticeButton.disabled = true;
     } else if (state === 'ready') {
       menuNoticeLabel.textContent = 'UPDATE READY';
-      menuNoticeText.textContent = 'Version ' + version + ' is downloaded and verified. Save the updated game file when ready.';
-      menuNoticeButton.textContent = 'Download Updated Game';
+      menuNoticeText.textContent = 'Version ' + version + ' is verified and ready to install into your current HTML file.';
+      menuNoticeButton.textContent = 'Install Update';
+      menuNoticeButton.disabled = false;
+    } else if (state === 'permission') {
+      menuNoticeLabel.textContent = 'FILE SELECTED — PERMISSION NEEDED';
+      menuNoticeText.textContent = 'Press Grant Access & Install and approve the browser write-permission prompt.';
+      menuNoticeButton.textContent = 'Grant Access & Install';
+      menuNoticeButton.disabled = false;
+    } else if (state === 'fallback') {
+      menuNoticeLabel.textContent = 'UPDATE VERIFIED — INSTALL NEEDS HELP';
+      menuNoticeText.textContent = 'Version ' + version + ' is verified. Retry the in-place install or use the separate-file fallback.';
+      menuNoticeButton.textContent = preparedDownload ? 'Download Instead' : 'Try In-Place Again';
+      menuNoticeButton.disabled = false;
+    } else if (state === 'installed') {
+      menuNoticeLabel.textContent = 'UPDATE INSTALLED';
+      menuNoticeText.textContent = 'Blockcraft ' + version + ' was installed into your existing HTML file.';
+      menuNoticeButton.textContent = 'Restart Game';
       menuNoticeButton.disabled = false;
     } else if (state === 'error') {
       menuNoticeLabel.textContent = 'UPDATE NEEDS A RETRY';
@@ -937,25 +1336,26 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
       menuNoticeButton.disabled = false;
     } else {
       menuNoticeLabel.textContent = 'UPDATE AVAILABLE';
-      menuNoticeText.textContent = 'Blockcraft ' + version + ' is ready. Choose Start Update when you are ready; nothing downloads automatically.';
-      menuNoticeButton.textContent = 'Start Update';
+      menuNoticeText.textContent = 'Blockcraft ' + version + ' is ready. Choose Update This File to install the verified update into the HTML file you are currently using.';
+      menuNoticeButton.textContent = 'Update This File';
       menuNoticeButton.disabled = false;
     }
   }
 
   function showFallback(meta) {
     pendingMeta = meta;
-    updateMenuNotice(meta, preparedDownload ? 'ready' : 'available');
-    updateHomeUpdatePanel(preparedDownload ? 'ready' : 'available', meta);
+    updateMenuNotice(meta, preparedDownload ? 'fallback' : 'available');
+    updateHomeUpdatePanel(preparedDownload ? 'fallback' : 'available', meta);
   }
 
   function handleHomeUpdateClick() {
+    if (installedUpdatePendingReload) { window.location.reload(); return; }
     if (preparedDownload && preparedDownload.url) {
       if (startDownload()) updateHomeUpdatePanel('downloaded', { version: preparedDownload.version });
       return;
     }
     if (pendingMeta) {
-      runUpdate(pendingMeta);
+      requestInPlaceUpdate(pendingMeta);
       return;
     }
     checkForUpdate(true);
@@ -997,7 +1397,8 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
       submenuUpdatePanel.appendChild(submenuUpdateStatus);
       submenuUpdatePanel.appendChild(submenuUpdateButton);
       var bt = submenu.querySelector('#bt');
-      if (bt && bt.parentNode) bt.parentNode.insertBefore(submenuUpdatePanel, bt);      else submenu.insertBefore(submenuUpdatePanel, submenu.firstChild);
+      if (bt && bt.parentNode) bt.parentNode.insertBefore(submenuUpdatePanel, bt);
+      else submenu.insertBefore(submenuUpdatePanel, submenu.firstChild);
     }
   }
 
@@ -1009,10 +1410,13 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
     var button = '';
     var disabled = false;
     if (state === 'checking') { status = 'Checking GitHub for the newest Blockcraft release…'; button = 'Checking…'; disabled = true; }
-    else if (state === 'available') { status = 'Blockcraft ' + version + ' is available. The complete updated HTML includes both added and removed code.'; button = 'Start Update'; }
-    else if (state === 'busy') { status = 'Downloading and verifying Blockcraft ' + version + '…'; button = 'Updating…'; disabled = true; }
-    else if (state === 'ready') { status = 'Blockcraft ' + version + ' is downloaded and verified. Save and open the new HTML file.'; button = 'Download Updated Game'; }
-    else if (state === 'downloaded') { status = 'The updated HTML was downloaded. Open that file to run the new version.'; button = 'Download Again'; }
+    else if (state === 'available') { status = 'Blockcraft ' + version + ' is available. Install it directly into this existing HTML file.'; button = 'Update This File'; }
+    else if (state === 'busy') { status = 'Downloading, verifying and installing Blockcraft ' + version + ' into this file…'; button = 'Updating…'; disabled = true; }
+    else if (state === 'ready') { status = 'Blockcraft ' + version + ' is verified. Install it into this file.'; button = 'Update This File'; }
+    else if (state === 'downloaded') { status = 'A separate update copy was downloaded. Your original file was not changed.'; button = 'Download Again'; }
+    else if (state === 'permission') { status = 'Blockcraft HTML selected. Press Grant Access & Install and approve the browser permission prompt.'; button = 'Grant Access & Install'; }
+    else if (state === 'fallback') { status = 'Update ' + version + ' is verified, but direct file writing was unavailable. Use the update window to retry or download a separate copy.'; button = preparedDownload ? 'Download Instead' : 'Try Again'; }
+    else if (state === 'installed') { status = 'Blockcraft ' + version + ' is installed into this HTML file. Save your world, then restart to load the new code.'; button = 'Restart Game'; }
     else if (state === 'error') { status = 'The update failed. Your current game is unchanged. Press Try Again.'; button = 'Try Again'; }
     else if (state === 'offline') { status = 'Could not contact GitHub. Check your connection and try again.'; button = 'Try Again'; }
     else { status = 'You are running the latest version (' + CURRENT_VERSION + ').'; button = 'Check for Updates'; }
@@ -1029,11 +1433,7 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
     showChecking();
     updateHomeUpdatePanel('checking');
     try {
-      var manifestResponse = await fetch(MANIFEST_URL + '?_=' + Date.now(), {
-        method: 'GET', cache: 'no-store', mode: 'cors', credentials: 'omit'
-      });
-      if (!manifestResponse.ok) throw new Error('GitHub manifest request failed (' + manifestResponse.status + ')');
-      var meta = await manifestResponse.json();
+      var meta = await fetchUpdateManifest();
       if (!meta || !meta.version) throw new Error('GitHub returned an invalid update manifest');
       if (!isNewer(meta.version, CURRENT_VERSION)) {
         checkedThisPage = true;
@@ -1070,6 +1470,7 @@ body.bcA11yReduceMotion #ptl{animation:none!important}
   }
 
   function begin() {
+    loadSavedTargetHandle();
     createHomeUpdateControls();
     updateHomeUpdatePanel('checking');
 
