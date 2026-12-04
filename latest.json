@@ -1,13 +1,13 @@
 {
-  "version": "5.35",
-  "filename": "Blockcraft_5.35_Creative_Rain_Keybind.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.35_Creative_Rain_Keybind.html",
+  "version": "5.36",
+  "filename": "Blockcraft_5.36_Updater_Version_Check_Fix.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.36_Updater_Version_Check_Fix.html",
   "mirrors": [
-    "https://cdn.jsdelivr.net/gh/glj359365-ship-it/Blockcraft-Updates@main/Blockcraft_5.35_Creative_Rain_Keybind.html",
-    "https://raw.githack.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.35_Creative_Rain_Keybind.html",
-    "https://api.github.com/repos/glj359365-ship-it/Blockcraft-Updates/contents/Blockcraft_5.35_Creative_Rain_Keybind.html?ref=main"
+    "https://cdn.jsdelivr.net/gh/glj359365-ship-it/Blockcraft-Updates@main/Blockcraft_5.36_Updater_Version_Check_Fix.html",
+    "https://raw.githack.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.36_Updater_Version_Check_Fix.html",
+    "https://api.github.com/repos/glj359365-ship-it/Blockcraft-Updates/contents/Blockcraft_5.36_Updater_Version_Check_Fix.html?ref=main"
   ],
-  "sha256": "641debc7b08e695b9c22057d41f20f63e7f4969bcbe94011c0afc29f337c6ef4",
-  "size_bytes": 2214634,
-  "release_notes": "Replaces the Creative-only on-screen Start Rain button with the R keybind. Press R while in the locked, overworld Creative game to start the existing rain effects. Preserves the resilient updater."
+  "sha256": "357ce5f39a9262774925c05d19730689f29f9b677ccee058312c072ad6230988",
+  "size_bytes": 2214638,
+  "release_notes": "Fixes the updater version mismatch: the embedded CURRENT_VERSION now matches the 5.36 manifest. Preserves the Creative-only R rain keybind and SHA-256 plus file-size verification."
 }
