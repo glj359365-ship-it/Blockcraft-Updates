@@ -1,8 +1,8 @@
 {
-  "version": "5.24",
-  "filename": "Blockcraft_5.24_Realistic_TNT_Explosions.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.24_Realistic_TNT_Explosions.html",
-  "sha256": "5e73efb016cc2b3694e34bfaa5260573355d2d3dd7664700c06fea9f6bfaa356",
-  "size_bytes": 2183714,
-  "release_notes": "Improves TNT with expanding pressure and ground-dust rings, a brighter pulsing blast, fire fragments, embers, layered rising smoke, thicker dust, richer delayed blast rumble and visible nearby explosions underground. Keeps particle counts capped and adapts effects to Low-end mode."
+  "version": "5.25",
+  "filename": "Blockcraft_5.25_Mob_Edge_Navigation_Fix.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.25_Mob_Edge_Navigation_Fix.html",
+  "sha256": "96265f1590d3e6ac354fe65a62adbc8e926728589048341279fd8842f49492e2",
+  "size_bytes": 2184458,
+  "release_notes": "Fixes mobs getting hung up on block edges. Uses downhill-aware walkable-column planning for every ground mob, advances zombie and wandering routes beyond ledges, and applies shared full-collider-checked downhill recovery before wall-climb fallback."
 }
