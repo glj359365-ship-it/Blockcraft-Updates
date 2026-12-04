@@ -1,8 +1,8 @@
 {
-  "version": "5.28",
-  "filename": "Blockcraft_5.28_Slow_Drowning_Isometric_Gap_Fix.html",
-  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.28_Slow_Drowning_Isometric_Gap_Fix.html",
-  "sha256": "0214eb0b61039b022eec9c1b742180257a6d6b21330426dc2706e590829b6bb6",
-  "size_bytes": 2199362,
-  "release_notes": "Fixes drowning damage so the 15-second air supply is not accumulated as damage time; after air is depleted, health decreases by half a heart every two seconds. Fixes black seams in the isometric world map with scale-aware face overlap and pixelated canvas scaling."
+  "version": "5.29",
+  "filename": "Blockcraft_5.29_Improved_Rain_Storm_Clouds.html",
+  "download_url": "https://raw.githubusercontent.com/glj359365-ship-it/Blockcraft-Updates/main/Blockcraft_5.29_Improved_Rain_Storm_Clouds.html",
+  "sha256": "8aec7f53966d3df881f23117e9e5c88638e40f0ca12b889c4a26f790f0d80cf8",
+  "size_bytes": 2201058,
+  "release_notes": "Improves rain with denser, longer wind-slanted streaks and gust variation; adds fuller layered instanced voxel storm clouds with darker undersides; darkens the Overworld during rain with a stormy sky, reduced sunlight and a gameplay-canvas-only gloom filter. Clear weather and snowy weather retain their normal brightness."
 }
